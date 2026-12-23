@@ -1,28 +1,35 @@
 {
+  "gfa_change_split_ha": {
+    "both_numeric": 9.549269304170346,
+    "gained_gpr": 140.9500724856593,
+    "lost_gpr": -21.131372471760013
+  },
   "network": {
     "nodes_kept": 676857,
     "share_nodes_in_largest_component": 0.8749
   },
+  "median_walk_toh_guan_to_jurong_gateway_hub_m": 1311.2538279692749,
   "circuity_study_area": 1.496111882979315,
   "zoned_res_gfa_m2_per_resident": 61.927972829343624,
   "study_area": "JURONG EAST",
-  "residents_study_area": 72960.00000000001,
-  "residents_island": 4204560.000000002,
+  "residents_study_area": 72960.0,
+  "residents_island": 4204560.0,
   "origin_points_study_area": 9367,
+  "origin_points_island": 729716,
   "residents_snapped_beyond_150m": 0.04918032786885246,
   "coverage_study_area": {
-    "bus_stop": 0.8393539254396756,
-    "mrt_exit": 0.24215972121101367,
-    "park": 0.19948124605797657,
-    "park_zoned": 0.9962250558671274,
-    "hawker": 0.5012971106148986,
-    "clinic": 0.9635864248925519,
-    "community_club": 0.35637166034833917,
-    "primary_school": 0.6874471188936169
+    "bus_stop": 0.8393539254396757,
+    "mrt_exit": 0.24215972121101373,
+    "park": 0.19948124605797662,
+    "park_zoned": 0.9962250558671276,
+    "hawker": 0.5012971106148987,
+    "clinic": 0.963586424892552,
+    "community_club": 0.3563716603483392,
+    "primary_school": 0.687447118893617
   },
-  "coverage_mrt_future": 0.8037731622140734,
+  "coverage_mrt_future": 0.8037731622140736,
   "residents_two_or_more_neighbourhood_gaps": 32727.256936281457,
-  "coverage_cc_with_jurong_gateway_hub": 0.3712358251143909,
+  "coverage_cc_with_jurong_gateway_hub": 0.37123582511439096,
   "future_stations_used": [
     "BAHAR JUNCTION",
     "BUKIT BATOK WEST",
