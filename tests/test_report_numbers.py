@@ -37,19 +37,9 @@ def ordinal(n):
     return f"{n}{suffix}"
 
 
-def gfa_split_from_outputs():
-    """GFA change split as pipeline.run() wrote it (unrounded areas), cross-checked with the committed parcel table."""
-    chg = pd.read_csv(OUT / "zoning_changes_mp2019_mp2025.csv", dtype={"gpr2019": str, "gpr2025": str},
-                      keep_default_na=False)
-    split = json.loads((OUT / "summary.json").read_text(encoding="utf-8"))["gfa_change_split_ha"]
-    from_table = landuse.gfa_change_split(chg)
-    # the CSV rounds ha to 0.01, so each row can move its part by up to 0.005 ha x its GPR
-    g = lambda c: pd.to_numeric(chg[c], errors="coerce").fillna(0)
-    tol = float((0.005 * (g("gpr2019") + g("gpr2025"))).sum()) + 1e-6
-    assert set(split) == set(from_table)
-    for k, v in split.items():
-        assert from_table[k] == pytest.approx(v, abs=tol), k
-    return chg, split
+def zoning_changes():
+    return pd.read_csv(OUT / "zoning_changes_mp2019_mp2025.csv", dtype={"gpr2019": str, "gpr2025": str},
+                       keep_default_na=False)
 
 
 def expected():
@@ -59,7 +49,8 @@ def expected():
     pa = pd.read_csv(OUT / "planning_area_indicators.csv", index_col=0)
     lu19 = pd.read_csv(OUT / "landuse_subzone_mp2019.csv", index_col=0)
     lu25 = pd.read_csv(OUT / "landuse_subzone_mp2025.csv", index_col=0)
-    chg, split = gfa_split_from_outputs()
+    chg = zoning_changes()
+    split = s["gfa_change_split_ha"]          # written by pipeline.run() from unrounded areas
     sc = s["scenario"]
     plots = {p["plot"]: p for p in sc["plots"]}
     load = {k: pd.read_csv(OUT / f"scenario_load_{k}.csv").iloc[0] for k in ("hawker", "community_club", "clinic")}
@@ -254,6 +245,18 @@ def test_readme_has_no_unpinned_numbers(section):
     loose = [m.group() for m in re.finditer(r"\d(?:[\d,]*\d)?(?:\.\d+)?", text)
              if not any(a <= m.start() and m.end() <= b for a, b in covered)]
     assert not loose, f"numbers in README.md ({section}) that no check pins to the outputs: {loose}"
+
+
+def test_gfa_split_matches_parcel_table():
+    """summary.json (unrounded areas) against the split recomputed from the committed parcel table."""
+    chg = zoning_changes()
+    split = json.loads((OUT / "summary.json").read_text(encoding="utf-8"))["gfa_change_split_ha"]
+    from_table = landuse.gfa_change_split(chg)
+    # the CSV rounds ha to 0.01, so each row can move its part by up to 0.005 ha x its GPR
+    tol = sum((0.005 * pd.to_numeric(chg[c], errors="coerce").fillna(0)).sum() for c in ("gpr2019", "gpr2025")) + 1e-6
+    assert set(split) == set(from_table)
+    for k, v in split.items():
+        assert from_table[k] == pytest.approx(v, abs=tol), k
 
 
 def test_readme_mutant_count_matches_mutate_py():
