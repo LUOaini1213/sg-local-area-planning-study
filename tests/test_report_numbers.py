@@ -38,17 +38,17 @@ def ordinal(n):
 
 
 def gfa_split_from_outputs():
-    """GFA change split from the committed parcel table, cross-checked with summary.json when the pipeline wrote it."""
+    """GFA change split as pipeline.run() wrote it (unrounded areas), cross-checked with the committed parcel table."""
     chg = pd.read_csv(OUT / "zoning_changes_mp2019_mp2025.csv", dtype={"gpr2019": str, "gpr2025": str},
                       keep_default_na=False)
-    split = landuse.gfa_change_split(chg)
-    s = json.loads((OUT / "summary.json").read_text(encoding="utf-8"))
-    if "gfa_change_split_ha" in s:          # written by pipeline.run() from the unrounded table
-        # the CSV rounds ha to 0.01, so each row can move its part by up to 0.005 ha x its GPR
-        g = lambda c: pd.to_numeric(chg[c], errors="coerce").fillna(0)
-        tol = float((0.005 * (g("gpr2019") + g("gpr2025"))).sum()) + 1e-6
-        for k, v in s["gfa_change_split_ha"].items():
-            assert split[k] == pytest.approx(v, abs=tol), k
+    split = json.loads((OUT / "summary.json").read_text(encoding="utf-8"))["gfa_change_split_ha"]
+    from_table = landuse.gfa_change_split(chg)
+    # the CSV rounds ha to 0.01, so each row can move its part by up to 0.005 ha x its GPR
+    g = lambda c: pd.to_numeric(chg[c], errors="coerce").fillna(0)
+    tol = float((0.005 * (g("gpr2019") + g("gpr2025"))).sum()) + 1e-6
+    assert set(split) == set(from_table)
+    for k, v in split.items():
+        assert from_table[k] == pytest.approx(v, abs=tol), k
     return chg, split
 
 

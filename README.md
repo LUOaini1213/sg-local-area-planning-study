@@ -53,7 +53,7 @@ planning areas with at least 10,000 residents.
   facilities: hawker centre, clinic, community club, zoned park and primary school (1 km).
 - **Zoning change.** Permissible GFA on land with a numeric GPR rose from 1,660 ha in MP2019 to 1,786 ha in MP2025
   (+7.6 %, +127 ha). Most of that is land gaining a published GPR, not upzoning. In the parcel comparison, land
-  that went from SDP, EVA or no GPR to a number adds 141.0 ha of GFA, land that lost its number removes 21.2 ha,
+  that went from SDP, EVA or no GPR to a number adds 141.0 ha of GFA, land that lost its number removes 21.1 ha,
   and land with a number in both plans adds only 9.5 ha. (Changes under 0.25 ha are left out of the parcel table,
   so these parts sum to +129.4 ha.) MP2025 also turned 19.8 ha of reserve land at Jalan Papan and 3.6 ha in Toh
   Guan into residential land. 112 ha, including 76 ha of the Lakeside (Business) core, has no published GPR (SDP).
@@ -152,7 +152,7 @@ Python 3.11 or later (CI uses 3.11; `pyproject.toml` states the same).
 
 ```bash
 pip install -r requirements.txt
-python run_all.py --fetch        # downloads about 0.55 GB, then about 10 minutes on a laptop
+python run_all.py --fetch        # downloads about 0.46 GB, then about 10 minutes on a laptop
 python -m pytest -q tests        # unit tests plus number checks on the committed outputs
 python tests/mutate.py           # mutation check
 ```

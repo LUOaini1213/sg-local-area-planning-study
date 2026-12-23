@@ -58,7 +58,7 @@ built.
 
 These totals cover only parcels with a numeric GPR, so the +7.6 % is mostly land gaining a published GPR rather than
 upzoning. In the parcel comparison, land that went from SDP, EVA or no GPR to a number adds 141.0 ha of GFA, land
-that lost its number removes 21.2 ha, and land with a number in both plans adds only 9.5 ha (changes under 0.25 ha
+that lost its number removes 21.1 ha, and land with a number in both plans adds only 9.5 ha (changes under 0.25 ha
 are left out of the parcel table, so the parts sum to +129.4 ha). 112 ha has no published GPR (code SDP, "subject
 to detailed planning"), including 76 ha of Lakeside (Business). The floor-area potential of the district core
 therefore cannot be read from the Master Plan data.
